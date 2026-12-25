@@ -2,8 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { 
   HeartPulse, Stethoscope, Activity, ArrowRight, Monitor, 
-  CheckCircle2, ShieldCheck, Lock, UserCheck, Star, Award 
+  CheckCircle2, ShieldCheck, Lock, UserCheck, Star, Award, Volume2
 } from 'lucide-react';
+import { speakText } from '../services/speechService.js';
 import LanguageToggle from '../components/LanguageToggle.jsx';
 
 function RevealOnScroll({ children, className = "", delay = 0 }) {
@@ -89,6 +90,13 @@ export default function HomePage() {
               >
                 Start My Check-In
                 <ArrowRight className="w-5 h-5" />
+              </button>
+              <button
+                onClick={() => speakText("Welcome to Medi Kiosk. How can I help you today?", "English")}
+                className="px-8 py-4 bg-slate-800/80 hover:bg-slate-700/80 text-amber-300 font-bold rounded-2xl transition-all border border-amber-500/30 w-full sm:w-auto cursor-pointer hover:scale-105 backdrop-blur-sm shadow-[0_0_15px_rgba(245,158,11,0.2)] flex items-center justify-center gap-2"
+              >
+                <Volume2 className="w-5 h-5" />
+                Hear the AI Demo
               </button>
               <a
                 href="#how-it-works"

@@ -186,11 +186,26 @@ function speakTextBrowserFallback(text, lang = 'English', onEnd = null) {
   utterance.rate = 0.95; // Slightly slower, reassuring speed
   utterance.pitch = 1.0;
 
-  // Match native voice if available
+  // Match native voice if available, prioritizing sweet/female voices
   const voices = window.speechSynthesis.getVoices();
-  const matchedVoice = voices.find(v => v.lang === speechLang || v.lang.startsWith(speechLang.substring(0, 2)));
-  if (matchedVoice) {
-    utterance.voice = matchedVoice;
+  const matchedVoices = voices.filter(v => v.lang === speechLang || v.lang.startsWith(speechLang.substring(0, 2)));
+  
+  // Try to find a female/sweet voice among the matched language voices
+  let selectedVoice = matchedVoices.find(v => 
+    v.name.includes('Female') || 
+    v.name.includes('Zira') || 
+    v.name.includes('Samantha') || 
+    v.name.includes('Victoria') ||
+    v.name.includes('Google')
+  );
+
+  // Fallback to any matched voice, then any female voice, then first available
+  if (!selectedVoice) selectedVoice = matchedVoices[0];
+  if (!selectedVoice) selectedVoice = voices.find(v => v.name.includes('Female') || v.name.includes('Zira'));
+  if (!selectedVoice) selectedVoice = voices[0];
+
+  if (selectedVoice) {
+    utterance.voice = selectedVoice;
   }
 
   if (onEnd) {
